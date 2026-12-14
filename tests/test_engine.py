@@ -1,9 +1,30 @@
 import unittest
 import pandas as pd
-from engine import prepared_rows, american_decimal, roi_report
+from engine import prepared_rows, american_decimal, roi_report, measurement_diff
 
 
 class EngineTests(unittest.TestCase):
+    def test_missing_measurements_are_neutral(self):
+        for missing in (None, float("nan"), float("inf"), 0, -1, "", "unknown"):
+            with self.subTest(missing=missing):
+                self.assertEqual(measurement_diff(missing, 180), 0.0)
+                self.assertEqual(measurement_diff(180, missing), 0.0)
+        self.assertEqual(measurement_diff("180", 175), 5.0)
+        self.assertEqual(measurement_diff(175, "180"), -5.0)
+
+    def test_missing_measurements_in_prepared_rows(self):
+        fights = pd.DataFrame([{
+            "event_date": "2024-01-01", "f1_name": "A", "f2_name": "B",
+            "result_f1": "W", "result_f2": "L", "fight_id": "missing",
+            "f1_age": 30, "f2_age": None,
+            "f1_reach_cm": None, "f2_reach_cm": 180,
+            "f1_height_cm": 0, "f2_height_cm": 175,
+        }])
+        data, _ = prepared_rows(fights)
+        self.assertEqual(len(data), 1)
+        for feature in ("age_diff", "reach_diff", "height_diff"):
+            self.assertEqual(data.iloc[0][feature], 0.0)
+
     def test_odds(self):
         self.assertAlmostEqual(american_decimal(-200), 1.5)
         self.assertAlmostEqual(american_decimal(150), 2.5)
