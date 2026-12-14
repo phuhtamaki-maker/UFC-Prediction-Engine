@@ -34,7 +34,13 @@ class MissingPhysicalDataTests(unittest.TestCase):
         rows, _ = prepared_rows(data)
         self.assertEqual(rows.iloc[0].age_pairwise_diff, 0.)
         self.assertEqual(rows.iloc[0].age_pairwise_diff_available, 0)
-        self.assertNotEqual(rows.iloc[0].age_diff, 0.)
+        # The active baseline now also neutralizes missing measurements.
+        self.assertEqual(rows.iloc[0].age_diff, 0.)
+        data.loc[0, "f2_age"] = 32
+        rows, _ = prepared_rows(data)
+        self.assertEqual(abs(rows.iloc[0].age_diff), 5.)
+        self.assertEqual(rows.iloc[0].age_diff, rows.iloc[0].age_pairwise_diff)
+        self.assertEqual(abs(rows.iloc[0].age_pairwise_diff_available), 1)
 
 
 if __name__ == "__main__":
