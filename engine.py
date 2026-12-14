@@ -36,6 +36,11 @@ def num(value):
     except (TypeError, ValueError):
         return None
 
+def measurement_diff(a, b):
+    """Neutral comparison when either physical measurement is unavailable."""
+    a, b = num(a), num(b)
+    return a - b if a is not None and b is not None and a > 0 and b > 0 else 0.0
+
 def american_decimal(value):
     v = num(value)
     if v is None or abs(v) < 100:
@@ -94,9 +99,9 @@ def prepared_rows(df):
                 "recent_ko_diff": sa["recent_ko"] - sb["recent_ko"],
                 "days_since_ko_diff": (sa["days_since_ko"] - sb["days_since_ko"]) / 365,
                 "rest_days_diff": (sa["rest_days"] - sb["rest_days"]) / 365,
-                "age_diff": (num(row.get("f1_age")) or 0) - (num(row.get("f2_age")) or 0),
-                "reach_diff": (num(row.get("f1_reach_cm")) or 0) - (num(row.get("f2_reach_cm")) or 0),
-                "height_diff": (num(row.get("f1_height_cm")) or 0) - (num(row.get("f2_height_cm")) or 0),
+                "age_diff": measurement_diff(row.get("f1_age"), row.get("f2_age")),
+                "reach_diff": measurement_diff(row.get("f1_reach_cm"), row.get("f2_reach_cm")),
+                "height_diff": measurement_diff(row.get("f1_height_cm"), row.get("f2_height_cm")),
                 "recent_form_diff": sa["recent_form"] - sb["recent_form"],
                 "opponent_quality_diff": sa["opponent_quality"] - sb["opponent_quality"],
                 **row_features(row),
