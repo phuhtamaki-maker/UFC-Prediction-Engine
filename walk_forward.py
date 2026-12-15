@@ -38,7 +38,8 @@ def year_by_year(raw, start_year=2018, end_year=2026):
         model = train_model(train)
         p_val = model.predict_proba(calibration[FEATURES].to_numpy(float))[:, 1]
         temp = fit_temperature(p_val, calibration.y.to_numpy(int))
-        p_test = apply_temperature(model.predict_proba(test[FEATURES].to_numpy(float))[:, 1], temp)
+        p_raw = model.predict_proba(test[FEATURES].to_numpy(float))[:, 1]
+        p_test = apply_temperature(p_raw, temp)
         outcomes = test.y.to_numpy(int)
         odds = market_open_probabilities(test)
         paired = np.isfinite(odds)
@@ -46,6 +47,7 @@ def year_by_year(raw, start_year=2018, end_year=2026):
         if paired.any():
             market = dict(n=int(paired.sum()),
                           model=metrics(outcomes[paired], p_test[paired]),
+                          model_uncalibrated=metrics(outcomes[paired], p_raw[paired]),
                           market=metrics(outcomes[paired], odds[paired]))
         confident = confidence_report(outcomes, p_test, odds,
                                       thresholds=(0.6, 0.7, 0.8))
@@ -53,6 +55,7 @@ def year_by_year(raw, start_year=2018, end_year=2026):
                          calibration_n=len(calibration), test_n=len(test),
                          temperature=temp,
                          model=metrics(outcomes, p_test),
+                         model_uncalibrated=metrics(outcomes, p_raw),
                          market_same_bouts=market,
                          confidence=confident["thresholds"],
                          roi_illustrative=roi_report(test, p_test)))
