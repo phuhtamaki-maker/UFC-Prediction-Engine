@@ -13,3 +13,9 @@ Next: inspect year-by-year evaluation and run only a necessary forward evaluatio
 Committed `df71796cdf816d97b7c80a8d96b1b8ddae700e48`: walk_forward.py now reports uncalibrated metrics alongside existing calibrated metrics for each eligible year, both on all test bouts and the identical opening-odds subset. Reuses one test prediction vector; no training, calibration, threshold or archive changes. Existing report keys retained. Execution and numerical results not yet verified; no additional workflow manually dispatched.
 
 Next: verify the new report fields with a focused regression test, then run forward evaluation only within confirmed free budget. Compare Brier and log loss on identical bouts without selecting years post hoc.
+
+## 2026-12-15 — yearly calibration regression CI
+
+Regression-test commit `1c635e7740cbef344474c4561560a1a9d4205f7b`: Python tests workflow completed successfully, including Run test suite (job 152591080148): https://github.com/phuhtamaki-maker/UFC-Prediction-Engine/actions/runs/49558395240. Individual test count not independently verified. No historical forward evaluation or new accuracy claim yet. No manual workflow dispatch or archive changes.
+
+Next: inspect the forward evaluation entry point and use an existing free execution route if available; otherwise defer execution until free budget is confirmed. Preserve matched annual raw/calibrated and market comparisons.
