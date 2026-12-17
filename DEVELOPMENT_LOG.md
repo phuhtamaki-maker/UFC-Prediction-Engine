@@ -37,3 +37,11 @@ Next: run the audit against the historical CSV when a free accessible dataset ro
 Added focused regression test in 72efa02fd46fea3316c881db65294f68f85dafe6 and changed engine.py in 9cdfb8649aad76ec2cc0c68eafea544f32ab3ab4 to batch snapshots by normalized calendar day while retaining original timestamps for observation dates and deterministic orientation hashes. Same-day results are applied only after all snapshots for that day. This addresses distinct intraday timestamps; mixed timezone parsing is outside this change. Commits confirmed, regression execution not yet verified. No historical accuracy improvement claimed, no manual workflow dispatch, no archive changes or paid action authorized.
 
 Next: execute the focused regression using an existing free route and verify date-only behavior remains unchanged; then resume historical duplicate audit and matched annual evaluation when data is accessible.
+
+## 2026-12-17 — existing annual evaluation and regression discovery
+
+Read existing push-run logs for correction 9cdfb8649aad76ec2cc0c68eafea544f32ab3ab4 without dispatching new jobs. Python tests run 50121722170 (job 154545342313) passed 119 unittest cases, but the new pytest-style standalone regression was not established as executed. Converted it to unittest.TestCase in 7fcb42f99e3124f29ff2f46902fcc14855259df4; execution of that revision pending.
+
+Existing walk-forward run https://github.com/phuhtamaki-maker/UFC-Prediction-Engine/actions/runs/50121722408 (job 154545342570) completed nine years 2018–2026. Calibration improved both Brier and log loss in 2018, 2025, 2026; worsened both in 2020, 2021, 2024; unchanged in 2019, 2022, 2023. Market accuracy exceeded standalone on paired bouts in every year. 2026: 435 bouts, accuracy 64.37% vs market 66.90%, calibrated Brier 0.2284 vs raw 0.2293 and market 0.2090. No matched pre-fix comparison or betting edge established. No archive modifications or manual paid actions.
+
+Next: verify discovery and execution of the converted regression; then investigate a validation-only calibration selection rule without tuning on these test years. Historical duplicate counts remain unverified.
