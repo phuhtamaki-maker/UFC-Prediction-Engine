@@ -81,10 +81,11 @@ def prepared_rows(df):
     data = data.dropna(subset=["event_date"]).sort_values("event_date", kind="stable")
     states = defaultdict(empty_state)
     observations = []
-    for timestamp, group in data.groupby("event_date", sort=True):
-        day = timestamp.date()
+    for calendar_day, group in data.groupby(data.event_date.dt.normalize(), sort=True):
+        day = calendar_day.date()
         pending = []
         for _, row in group.iterrows():
+            timestamp = row["event_date"]
             a, b = fighter_key(row, 1), fighter_key(row, 2)
             if not a or not b or a == b:
                 continue
