@@ -31,3 +31,9 @@ Next: run a focused synthetic audit test, then `python audit_bout_duplicates.py 
 Added root-level test_audit_bout_duplicates.py in 770df97e7a159b46790119e8b195267198e599c5. Two focused pytest cases passed locally (2 passed in 0.11s) against a local copy of the audit function: repeated IDs, excess rows, swapped and normalized names, separate dates, missing values and empty input. CLI and historical dataset not tested; no claim about actual duplicates or accuracy. No manual Actions dispatch or paid action; model and archives unchanged.
 
 Next: run the audit against the historical CSV when a free accessible dataset route is available; distinguish conflicting identities before any preprocessing change. If unavailable, prioritize a targeted chronological leakage regression rather than repeating the failed download.
+
+## 2026-12-17 — calendar-day leakage guard
+
+Added focused regression test in 72efa02fd46fea3316c881db65294f68f85dafe6 and changed engine.py in 9cdfb8649aad76ec2cc0c68eafea544f32ab3ab4 to batch snapshots by normalized calendar day while retaining original timestamps for observation dates and deterministic orientation hashes. Same-day results are applied only after all snapshots for that day. This addresses distinct intraday timestamps; mixed timezone parsing is outside this change. Commits confirmed, regression execution not yet verified. No historical accuracy improvement claimed, no manual workflow dispatch, no archive changes or paid action authorized.
+
+Next: execute the focused regression using an existing free route and verify date-only behavior remains unchanged; then resume historical duplicate audit and matched annual evaluation when data is accessible.
