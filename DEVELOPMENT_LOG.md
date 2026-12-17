@@ -25,3 +25,9 @@ Next: inspect the forward evaluation entry point and use an existing free execut
 Added standalone read-only `audit_bout_duplicates.py` in `622685f98c7507724815fb6be3b82acb5eed5217`. Reports repeated fight IDs and excess rows, missing IDs, and a secondary exact-date/unordered-normalized-name diagnostic. Secondary keys are not deletion keys; date strings are not normalized. No model or archive changes. Actual duplicate counts and script execution are not yet verified. No manual workflow dispatch or paid action.
 
 Next: run a focused synthetic audit test, then `python audit_bout_duplicates.py <historical.csv>` when the existing dataset is accessible on a free route. Investigate conflicting identities before changing preprocessing; resume matched annual validation afterward.
+
+## 2026-12-17 — duplicate audit synthetic regression
+
+Added root-level test_audit_bout_duplicates.py in 770df97e7a159b46790119e8b195267198e599c5. Two focused pytest cases passed locally (2 passed in 0.11s) against a local copy of the audit function: repeated IDs, excess rows, swapped and normalized names, separate dates, missing values and empty input. CLI and historical dataset not tested; no claim about actual duplicates or accuracy. No manual Actions dispatch or paid action; model and archives unchanged.
+
+Next: run the audit against the historical CSV when a free accessible dataset route is available; distinguish conflicting identities before any preprocessing change. If unavailable, prioritize a targeted chronological leakage regression rather than repeating the failed download.
