@@ -19,3 +19,9 @@ Next: verify the new report fields with a focused regression test, then run forw
 Regression-test commit `1c635e7740cbef344474c4561560a1a9d4205f7b`: Python tests workflow completed successfully, including Run test suite (job 152591080148): https://github.com/phuhtamaki-maker/UFC-Prediction-Engine/actions/runs/49558395240. Individual test count not independently verified. No historical forward evaluation or new accuracy claim yet. No manual workflow dispatch or archive changes.
 
 Next: inspect the forward evaluation entry point and use an existing free execution route if available; otherwise defer execution until free budget is confirmed. Preserve matched annual raw/calibrated and market comparisons.
+
+## 2026-12-17 — duplicate bout audit
+
+Added standalone read-only `audit_bout_duplicates.py` in `622685f98c7507724815fb6be3b82acb5eed5217`. Reports repeated fight IDs and excess rows, missing IDs, and a secondary exact-date/unordered-normalized-name diagnostic. Secondary keys are not deletion keys; date strings are not normalized. No model or archive changes. Actual duplicate counts and script execution are not yet verified. No manual workflow dispatch or paid action.
+
+Next: run a focused synthetic audit test, then `python audit_bout_duplicates.py <historical.csv>` when the existing dataset is accessible on a free route. Investigate conflicting identities before changing preprocessing; resume matched annual validation afterward.
