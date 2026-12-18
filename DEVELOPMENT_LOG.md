@@ -130,3 +130,10 @@ Existing push evaluation https://github.com/phuhtamaki-maker/UFC-Prediction-Engi
 The actual dataset source METHODS.md (https://github.com/nlbair/ufc-data/blob/main/METHODS.md) documents age calculated from birth date and event date; birth dates and build code are not published. Height/reach originate from UFCStats but historical observation timestamps remain unverified. README documents coverage ending 2026-10-10, not the full calendar year. Keep production unchanged; no manual dispatch, archive changes or paid action.
 
 Next: add an experimental age-retained, height/reach-excluded matched sensitivity variant, since age has documented event-date derivation. Do not select production settings using already inspected years; preserve guarded calibration for prospective evaluation.
+
+
+## 2026-12-19 — age-retained sensitivity comparison
+
+Committed 59010ffd6d7519dbd49d6ca36605f9c18ee41804: walk_forward.py adds an experimental refit retaining age_diff while excluding height_diff and reach_diff, with previous-year temperature fitting and matched raw/calibrated metrics on all test bouts and opening-odds subsets. Existing baseline and measurement-free comparison unchanged. Execution and numerical results pending; no manual dispatch, archive changes or paid action. Age derivation is documented but historical source snapshots remain unverified.
+
+Next: inspect existing push evaluation for matched counts and metrics across all three variants; do not select production settings using previously inspected years.
