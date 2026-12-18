@@ -33,3 +33,33 @@ def fit_temperature(validation_probability, observed):
         for t in candidates
     ]
     return float(candidates[int(np.argmin(losses))])
+
+
+def fit_guarded_temperature(validation_probability, observed, dates):
+    """Fit on early validation days; require improvement on later days.
+
+    The final third of distinct days is a confirmation set, not a tuning set.
+    Keep the early-fit temperature unchanged if confirmed; otherwise use 1.
+    No test-year observations are accepted by the caller.
+    """
+    p = np.asarray(validation_probability, dtype=float)
+    y = np.asarray(observed)
+    days = np.asarray(dates, dtype="datetime64[D]")
+    if p.ndim != 1 or y.ndim != 1 or days.ndim != 1 or not (len(p) == len(y) == len(days)):
+        raise ValueError("Expected aligned one-dimensional validation arrays")
+    if np.isnat(days).any():
+        raise ValueError("Missing validation dates")
+    unique = np.unique(days)
+    if len(unique) < 3:
+        return 1.0
+    boundary = unique[(2 * len(unique)) // 3]
+    early = days < boundary
+    late = ~early
+    if early.sum() < 30 or late.sum() < 30:
+        return 1.0
+    candidate = fit_temperature(p[early], y[early])
+    if not np.isin(y[late], [0, 1]).all() or not np.isfinite(p[late]).all() or ((p[late] <= 0) | (p[late] >= 1)).any():
+        raise ValueError("Invalid confirmation observations")
+    baseline = log_loss(y[late], p[late], labels=[0, 1])
+    confirmed = log_loss(y[late], apply_temperature(p[late], candidate), labels=[0, 1])
+    return candidate if confirmed < baseline - 1e-12 else 1.0
