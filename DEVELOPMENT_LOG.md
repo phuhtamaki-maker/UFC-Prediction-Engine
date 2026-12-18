@@ -137,3 +137,10 @@ Next: add an experimental age-retained, height/reach-excluded matched sensitivit
 Committed 59010ffd6d7519dbd49d6ca36605f9c18ee41804: walk_forward.py adds an experimental refit retaining age_diff while excluding height_diff and reach_diff, with previous-year temperature fitting and matched raw/calibrated metrics on all test bouts and opening-odds subsets. Existing baseline and measurement-free comparison unchanged. Execution and numerical results pending; no manual dispatch, archive changes or paid action. Age derivation is documented but historical source snapshots remain unverified.
 
 Next: inspect existing push evaluation for matched counts and metrics across all three variants; do not select production settings using previously inspected years.
+
+
+## 2026-12-19 — age-retained sensitivity verified
+
+Existing push evaluation https://github.com/phuhtamaki-maker/UFC-Prediction-Engine/actions/runs/50397798214 (job 155492164038) succeeded. All nine annual full-test counts match across the three variants (4,387 bouts). Age-retained calibrated accuracy exceeded baseline in four years and was lower in five; Brier improved in five, tied in one (reported precision), worsened in three; log loss improved in five and worsened in four. Age-retained outperformed measurement-free on all three metrics in every year. In 2026 (435 bouts), baseline / age-retained / measurement-free accuracy: 64.37% / 63.68% / 60.46%; Brier 0.2284 / 0.2282 / 0.2365; log loss 0.6486 / 0.6482 / 0.6657. These are exploratory historical results, not prospective evidence. Keep production unchanged and freeze age-retained variant as a candidate for future unseen evaluation. Historical measurement timestamps remain unverified. No manual dispatch, archive changes or paid action.
+
+Next: inspect existing prospective prediction and scoring paths for a safe way to record candidate probabilities before outcomes, without altering production selections or existing archives; avoid repeating completed historical comparisons.
