@@ -77,6 +77,16 @@ def year_by_year(raw, start_year=2018, end_year=2026):
         p_measurement_free_raw = measurement_free_model.predict_proba(
             test[measurement_free_columns].to_numpy(float))[:, 1]
         p_measurement_free = apply_temperature(p_measurement_free_raw, measurement_free_temp)
+        # Exploratory sensitivity: refit retaining age but excluding height and reach on identical splits.
+        age_retained_columns = [c for c in FEATURES
+                                    if c not in {"reach_diff", "height_diff"}]
+        age_retained_model = train_model(train, feature_columns=age_retained_columns)
+        p_age_retained_val = age_retained_model.predict_proba(
+            calibration[age_retained_columns].to_numpy(float))[:, 1]
+        age_retained_temp = fit_temperature(p_age_retained_val, calibration.y.to_numpy(int))
+        p_age_retained_raw = age_retained_model.predict_proba(
+            test[age_retained_columns].to_numpy(float))[:, 1]
+        p_age_retained = apply_temperature(p_age_retained_raw, age_retained_temp)
         outcomes = test.y.to_numpy(int)
         odds = market_open_probabilities(test)
         paired = np.isfinite(odds)
@@ -87,7 +97,9 @@ def year_by_year(raw, start_year=2018, end_year=2026):
                           model_uncalibrated=metrics(outcomes[paired], p_raw[paired]),
                           model_guarded_experimental=metrics(outcomes[paired], p_guarded[paired]),
                           model_measurement_free_experimental=metrics(outcomes[paired], p_measurement_free[paired]),
+                          model_age_retained_experimental=metrics(outcomes[paired], p_age_retained[paired]),
                           model_measurement_free_raw_experimental=metrics(outcomes[paired], p_measurement_free_raw[paired]),
+                          model_age_retained_raw_experimental=metrics(outcomes[paired], p_age_retained_raw[paired]),
                           market=metrics(outcomes[paired], odds[paired]))
         confident = confidence_report(outcomes, p_test, odds,
                                       thresholds=(0.6, 0.7, 0.8))
@@ -97,8 +109,11 @@ def year_by_year(raw, start_year=2018, end_year=2026):
                          guarded_temperature_experimental=guarded_temp,
                          model_guarded_experimental=metrics(outcomes, p_guarded),
                          measurement_free_temperature_experimental=measurement_free_temp,
+                         age_retained_temperature_experimental=age_retained_temp,
                          model_measurement_free_experimental=metrics(outcomes, p_measurement_free),
+                         model_age_retained_experimental=metrics(outcomes, p_age_retained),
                          model_measurement_free_raw_experimental=metrics(outcomes, p_measurement_free_raw),
+                         model_age_retained_raw_experimental=metrics(outcomes, p_age_retained_raw),
                          model=metrics(outcomes, p_test),
                          model_uncalibrated=metrics(outcomes, p_raw),
                          market_same_bouts=market,
@@ -112,6 +127,7 @@ def year_by_year(raw, start_year=2018, end_year=2026):
         "raw_validity_audit": raw_validity_audit(raw),
         "evaluated_years": len(eligible),
         "caveats": [
+            "Age-retained comparison excludes height/reach; age derivation is documented but historical source snapshots are not verified.",
             "Measurement-free comparison is exploratory and does not establish historical measurement provenance.",
             "Guarded calibration is exploratory on previously inspected years; prospective confirmation is required.",
             "Yearly overlapping training sets are NOT independent experiments.",
