@@ -108,3 +108,10 @@ Next: inspect pre-fight feature availability and identify a targeted leakage reg
 Inspected engine.py, skill_features.py and data_quality.py. Added focused unittest in tests/test_target_bout_leakage.py, commit 242941f306015cc00bb3542b9821fc9dfe0f862e. Changes synthetic target-bout outcome, finish and statistics while asserting all baseline and experimental feature snapshots through the target remain identical; checks that later Elo and striking features do respond. Commit verified, test execution pending. This tests outcome/statistics isolation, not historical availability of physical measurements or opening odds. No production model or archive changes, no manual workflow dispatch or paid action.
 
 Next: verify this named regression in existing CI, then inspect source provenance of age, reach and height before claiming point-in-time availability. Keep guarded calibration frozen.
+
+
+## 2026-12-18 — target-bout regression verified
+
+Existing push CI for 242941f306015cc00bb3542b9821fc9dfe0f862e succeeded: https://github.com/phuhtamaki-maker/UFC-Prediction-Engine/actions/runs/50354759742 (job 155341055834). Named test_target_outcome_and_stats_do_not_change_target_features passed; 124 tests passed total. Engine reads age, reach and height directly from bout rows; data_quality.py provides range/missing-value handling, not source timestamp verification. Historical point-in-time provenance remains unverified. No new test dispatch, production changes, archive changes or paid action.
+
+Next: inspect historical CSV construction/source documentation for measurement timestamps and age-at-bout derivation; if provenance is unavailable, design a separately labeled measurement-free sensitivity comparison on matched chronological splits without changing production predictions. Keep guarded calibration frozen.
