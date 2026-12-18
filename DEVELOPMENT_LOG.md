@@ -90,3 +90,9 @@ Next: inspect the existing push evaluation for raw_duplicate_audit; if duplicate
 Existing push evaluation https://github.com/phuhtamaki-maker/UFC-Prediction-Engine/actions/runs/50291485917 (job 155122475633) succeeded. Raw audit: 6,743 rows, zero missing fight IDs or date/name fields, zero repeated fight IDs and zero repeated exact-date/unordered-normalized-name keys; zero excess rows under either key. This does not exclude aliases, date-format differences or other data-quality defects. No deduplication warranted on these findings. No model or archive changes, no manual dispatch or paid action.
 
 Next: inspect outcome-label and date validity checks in existing preprocessing; add a targeted read-only diagnostic only for gaps not already covered. Keep guarded calibration frozen for prospective comparison.
+
+## 2026-12-18 — raw date and outcome validity audit
+
+Committed 1bbfaef2002571de7639df3a7d182e20c92db2c0: walk_forward.py now reports invalid or missing parsed dates, non-decisive or unrecognized outcome pairs, their overlap, and counts by normalized outcome pair. Mirrors existing preprocessing date parsing and W/L normalization; read-only diagnostic, not independent verification of historical truth. No production model or archive changes. Execution and counts not yet verified; no manual workflow dispatch or paid action.
+
+Next: inspect the existing push evaluation for raw_validity_audit; distinguish legitimate draws/no contests from malformed labels and reconcile exclusions before proposing preprocessing changes. Keep guarded calibration frozen.
