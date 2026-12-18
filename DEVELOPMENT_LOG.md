@@ -57,3 +57,10 @@ Next: focused synthetic tests for acceptance, rejection and same-day boundaries,
 Added root-level unittest cases in 5ef70c2d25da7efd2dfec9669d820b13cea46cb2 for acceptance, rejection, unsorted whole-day partitions and insufficient confirmation size. Tests committed but execution not verified. Existing model callers and archives unchanged; no manual workflow dispatch or paid action. Synthetic cases establish intended behavior only, not historical improvement.
 
 Next: verify focused test execution, then add separately labeled matched experimental metrics to walk-forward evaluation without changing the baseline or selecting on test outcomes.
+
+
+## 2026-12-18 — calibration CI discovery correction
+
+Existing push run 50213344165 passed 119 tests, but logs show discovery restricted to tests/ and no guarded calibration cases. Copied the four existing regressions into tests/ in 1762bc1bf8e322dff237ba31b14d7a7a98677477; root copy retained to avoid deleting an existing entry point. New execution not yet verified. No model or archive changes, no manual workflow dispatch or paid action.
+
+Next: verify the four named cases in the next existing CI run, then add matched experimental walk-forward metrics.
