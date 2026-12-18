@@ -84,3 +84,9 @@ Next: freeze the experimental rule for prospective comparison; prioritize histor
 Committed c2f6e5c2ed67bc7d6b1205ea69851e2408e00f51: walk_forward.py reports raw_duplicate_audit before feature preparation, using the existing read-only audit and existing historical data-loading route. Missing required date/name columns are explicitly reported rather than silently interpreted as zero duplicates. No rows removed, model rules or archives changed. Integration execution and actual duplicate counts not yet verified; no manual workflow dispatch or paid action.
 
 Next: inspect the existing push evaluation for raw_duplicate_audit; if duplicates are present, distinguish conflicting identities before any preprocessing changes. Keep guarded calibration frozen for prospective comparison.
+
+## 2026-12-18 — historical duplicate audit verified
+
+Existing push evaluation https://github.com/phuhtamaki-maker/UFC-Prediction-Engine/actions/runs/50291485917 (job 155122475633) succeeded. Raw audit: 6,743 rows, zero missing fight IDs or date/name fields, zero repeated fight IDs and zero repeated exact-date/unordered-normalized-name keys; zero excess rows under either key. This does not exclude aliases, date-format differences or other data-quality defects. No deduplication warranted on these findings. No model or archive changes, no manual dispatch or paid action.
+
+Next: inspect outcome-label and date validity checks in existing preprocessing; add a targeted read-only diagnostic only for gaps not already covered. Keep guarded calibration frozen for prospective comparison.
