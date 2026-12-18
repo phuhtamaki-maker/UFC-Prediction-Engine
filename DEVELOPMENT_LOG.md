@@ -51,3 +51,9 @@ Next: verify discovery and execution of the converted regression; then investiga
 Added opt-in fit_guarded_temperature in calibration.py (71edbdf71417b619a863a9aa8a9cc4df00228f26). Fits on first two thirds of distinct validation calendar days, confirms improvement in log loss on remaining days, otherwise returns identity. Requires at least 30 bouts per partition; no refit on confirmation data. Existing callers unchanged. This is a conservative experimental rule, not evidence of improvement; historical evaluation years already inspected must not be treated as untouched prospective evidence. No tests executed yet, no manual workflow dispatch or archive changes.
 
 Next: focused synthetic tests for acceptance, rejection and same-day boundaries, then expose matched experimental metrics separately from existing baseline. Reserve future unseen outcomes for confirmation.
+
+## 2026-12-18 — guarded calibration regression coverage
+
+Added root-level unittest cases in 5ef70c2d25da7efd2dfec9669d820b13cea46cb2 for acceptance, rejection, unsorted whole-day partitions and insufficient confirmation size. Tests committed but execution not verified. Existing model callers and archives unchanged; no manual workflow dispatch or paid action. Synthetic cases establish intended behavior only, not historical improvement.
+
+Next: verify focused test execution, then add separately labeled matched experimental metrics to walk-forward evaluation without changing the baseline or selecting on test outcomes.
