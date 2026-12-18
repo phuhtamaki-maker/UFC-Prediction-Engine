@@ -64,3 +64,9 @@ Next: verify focused test execution, then add separately labeled matched experim
 Existing push run 50213344165 passed 119 tests, but logs show discovery restricted to tests/ and no guarded calibration cases. Copied the four existing regressions into tests/ in 1762bc1bf8e322dff237ba31b14d7a7a98677477; root copy retained to avoid deleting an existing entry point. New execution not yet verified. No model or archive changes, no manual workflow dispatch or paid action.
 
 Next: verify the four named cases in the next existing CI run, then add matched experimental walk-forward metrics.
+
+## 2026-12-18 — matched guarded calibration reporting
+
+Verified all four guarded calibration regressions passed in existing CI run https://github.com/phuhtamaki-maker/UFC-Prediction-Engine/actions/runs/50236019861 (job 154937103920); 123 tests passed total. Added separately labeled experimental guarded temperature and metrics on all test bouts and identical opening-odds subset in walk_forward.py, commit e3797542a5a7b4e86d426b35fa5ec147a079af5d. Uses previous-year validation only and reuses raw test predictions. Baseline, confidence and ROI outputs unchanged. New integration not yet executed or numerically verified. No archive changes or manual workflow dispatch; no paid action authorized.
+
+Next: verify matched experimental report fields with focused regression or existing CI; evaluate only via confirmed free route. Previously inspected years remain exploratory; reserve future unseen outcomes for confirmation.
