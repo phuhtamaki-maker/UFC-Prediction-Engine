@@ -15,7 +15,7 @@ import json
 from pathlib import Path
 import numpy as np
 import pandas as pd
-from calibration import apply_temperature, fit_temperature
+from calibration import apply_temperature, fit_temperature, fit_guarded_temperature
 from engine import (FEATURES, prepared_rows, train_model, metrics,
                     market_open_probabilities, roi_report)
 from selective_evaluation import confidence_report
@@ -40,6 +40,9 @@ def year_by_year(raw, start_year=2018, end_year=2026):
         temp = fit_temperature(p_val, calibration.y.to_numpy(int))
         p_raw = model.predict_proba(test[FEATURES].to_numpy(float))[:, 1]
         p_test = apply_temperature(p_raw, temp)
+        guarded_temp = fit_guarded_temperature(
+            p_val, calibration.y.to_numpy(int), calibration.event_date.to_numpy())
+        p_guarded = apply_temperature(p_raw, guarded_temp)
         outcomes = test.y.to_numpy(int)
         odds = market_open_probabilities(test)
         paired = np.isfinite(odds)
@@ -48,12 +51,15 @@ def year_by_year(raw, start_year=2018, end_year=2026):
             market = dict(n=int(paired.sum()),
                           model=metrics(outcomes[paired], p_test[paired]),
                           model_uncalibrated=metrics(outcomes[paired], p_raw[paired]),
+                          model_guarded_experimental=metrics(outcomes[paired], p_guarded[paired]),
                           market=metrics(outcomes[paired], odds[paired]))
         confident = confidence_report(outcomes, p_test, odds,
                                       thresholds=(0.6, 0.7, 0.8))
         rows.append(dict(year=year, eligible=True, training_n=len(train),
                          calibration_n=len(calibration), test_n=len(test),
                          temperature=temp,
+                         guarded_temperature_experimental=guarded_temp,
+                         model_guarded_experimental=metrics(outcomes, p_guarded),
                          model=metrics(outcomes, p_test),
                          model_uncalibrated=metrics(outcomes, p_raw),
                          market_same_bouts=market,
@@ -65,6 +71,7 @@ def year_by_year(raw, start_year=2018, end_year=2026):
         "years": rows,
         "evaluated_years": len(eligible),
         "caveats": [
+            "Guarded calibration is exploratory on previously inspected years; prospective confirmation is required.",
             "Yearly overlapping training sets are NOT independent experiments.",
             "Earlier public data can contain corrections and pre-fight availability cannot always be verified.",
             "This does not establish a betting edge. Historical opening odds may not be executable.",
