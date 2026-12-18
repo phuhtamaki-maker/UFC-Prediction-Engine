@@ -70,3 +70,10 @@ Next: verify the four named cases in the next existing CI run, then add matched 
 Verified all four guarded calibration regressions passed in existing CI run https://github.com/phuhtamaki-maker/UFC-Prediction-Engine/actions/runs/50236019861 (job 154937103920); 123 tests passed total. Added separately labeled experimental guarded temperature and metrics on all test bouts and identical opening-odds subset in walk_forward.py, commit e3797542a5a7b4e86d426b35fa5ec147a079af5d. Uses previous-year validation only and reuses raw test predictions. Baseline, confidence and ROI outputs unchanged. New integration not yet executed or numerically verified. No archive changes or manual workflow dispatch; no paid action authorized.
 
 Next: verify matched experimental report fields with focused regression or existing CI; evaluate only via confirmed free route. Previously inspected years remain exploratory; reserve future unseen outcomes for confirmation.
+
+
+## 2026-12-18 — guarded calibration historical results
+
+Verified existing push evaluation for e3797542a5a7b4e86d426b35fa5ec147a079af5d: https://github.com/phuhtamaki-maker/UFC-Prediction-Engine/actions/runs/50261399126 (job 155020682616). Nine years, 4,387 test bouts. Guarded calibration improved Brier and log loss versus baseline in 2020 (0.2395→0.2381; 0.6719→0.6689) and 2021 (0.2417→0.2406; 0.6765→0.6741), identical in seven other years. 2026 remains 64.37% accuracy, Brier 0.2284, log loss 0.6486. No evidence of increased winner accuracy or prospective betting edge; these years were previously inspected. Keep guarded method experimental, no production switch. No manual dispatch, archive changes or paid action.
+
+Next: freeze the experimental rule for prospective comparison; prioritize historical duplicate audit through the existing evaluation data-loading route, without deleting rows or changing production predictions. Do not rerun this calibration comparison unchanged.
