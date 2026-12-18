@@ -45,3 +45,9 @@ Read existing push-run logs for correction 9cdfb8649aad76ec2cc0c68eafea544f32ab3
 Existing walk-forward run https://github.com/phuhtamaki-maker/UFC-Prediction-Engine/actions/runs/50121722408 (job 154545342570) completed nine years 2018–2026. Calibration improved both Brier and log loss in 2018, 2025, 2026; worsened both in 2020, 2021, 2024; unchanged in 2019, 2022, 2023. Market accuracy exceeded standalone on paired bouts in every year. 2026: 435 bouts, accuracy 64.37% vs market 66.90%, calibrated Brier 0.2284 vs raw 0.2293 and market 0.2090. No matched pre-fix comparison or betting edge established. No archive modifications or manual paid actions.
 
 Next: verify discovery and execution of the converted regression; then investigate a validation-only calibration selection rule without tuning on these test years. Historical duplicate counts remain unverified.
+
+## 2026-12-18 — experimental chronological calibration guard
+
+Added opt-in fit_guarded_temperature in calibration.py (71edbdf71417b619a863a9aa8a9cc4df00228f26). Fits on first two thirds of distinct validation calendar days, confirms improvement in log loss on remaining days, otherwise returns identity. Requires at least 30 bouts per partition; no refit on confirmation data. Existing callers unchanged. This is a conservative experimental rule, not evidence of improvement; historical evaluation years already inspected must not be treated as untouched prospective evidence. No tests executed yet, no manual workflow dispatch or archive changes.
+
+Next: focused synthetic tests for acceptance, rejection and same-day boundaries, then expose matched experimental metrics separately from existing baseline. Reserve future unseen outcomes for confirmation.
