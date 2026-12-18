@@ -22,6 +22,26 @@ from engine import (FEATURES, prepared_rows, train_model, metrics,
 from selective_evaluation import confidence_report
 
 
+def raw_validity_audit(raw):
+    """Report date and outcome exclusions without changing preprocessing."""
+    required = {"event_date", "result_f1", "result_f2"}
+    if not required <= set(raw.columns):
+        return {"status": "unavailable", "missing_columns": sorted(required - set(raw.columns))}
+    dates = pd.to_datetime(raw.event_date, errors="coerce")
+    left = raw.result_f1.astype(str).str.strip().str.upper()
+    right = raw.result_f2.astype(str).str.strip().str.upper()
+    decisive = ((left == "W") & (right == "L")) | ((left == "L") & (right == "W"))
+    pairs = pd.DataFrame({"left": left, "right": right}).value_counts()
+    return {
+        "rows": len(raw),
+        "invalid_or_missing_dates": int(dates.isna().sum()),
+        "non_decisive_or_unrecognized_outcomes": int((~decisive).sum()),
+        "invalid_date_and_non_decisive": int((dates.isna() & ~decisive).sum()),
+        "outcome_pairs": [{"f1": a, "f2": b, "n": int(n)}
+                          for (a, b), n in pairs.items()],
+    }
+
+
 def year_by_year(raw, start_year=2018, end_year=2026):
     required = {"event_date", "f1_name", "f2_name"}
     duplicate_audit = (audit(raw.to_dict("records")) if required <= set(raw.columns)
@@ -74,6 +94,7 @@ def year_by_year(raw, start_year=2018, end_year=2026):
         "method": "Expanding training ending before previous-year calibration; no same-year outcome labels used",
         "years": rows,
         "raw_duplicate_audit": duplicate_audit,
+        "raw_validity_audit": raw_validity_audit(raw),
         "evaluated_years": len(eligible),
         "caveats": [
             "Guarded calibration is exploratory on previously inspected years; prospective confirmation is required.",
