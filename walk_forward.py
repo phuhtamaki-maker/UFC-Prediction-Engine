@@ -15,6 +15,7 @@ import json
 from pathlib import Path
 import numpy as np
 import pandas as pd
+from audit_bout_duplicates import audit
 from calibration import apply_temperature, fit_temperature, fit_guarded_temperature
 from engine import (FEATURES, prepared_rows, train_model, metrics,
                     market_open_probabilities, roi_report)
@@ -22,6 +23,9 @@ from selective_evaluation import confidence_report
 
 
 def year_by_year(raw, start_year=2018, end_year=2026):
+    required = {"event_date", "f1_name", "f2_name"}
+    duplicate_audit = (audit(raw.to_dict("records")) if required <= set(raw.columns)
+                       else {"status": "unavailable", "missing_columns": sorted(required - set(raw.columns))})
     frame, _ = prepared_rows(raw)
     if frame.empty:
         raise ValueError("No completed bouts in input")
@@ -69,6 +73,7 @@ def year_by_year(raw, start_year=2018, end_year=2026):
     return {
         "method": "Expanding training ending before previous-year calibration; no same-year outcome labels used",
         "years": rows,
+        "raw_duplicate_audit": duplicate_audit,
         "evaluated_years": len(eligible),
         "caveats": [
             "Guarded calibration is exploratory on previously inspected years; prospective confirmation is required.",
