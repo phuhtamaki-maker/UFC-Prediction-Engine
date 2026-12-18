@@ -77,3 +77,10 @@ Next: verify matched experimental report fields with focused regression or exist
 Verified existing push evaluation for e3797542a5a7b4e86d426b35fa5ec147a079af5d: https://github.com/phuhtamaki-maker/UFC-Prediction-Engine/actions/runs/50261399126 (job 155020682616). Nine years, 4,387 test bouts. Guarded calibration improved Brier and log loss versus baseline in 2020 (0.2395→0.2381; 0.6719→0.6689) and 2021 (0.2417→0.2406; 0.6765→0.6741), identical in seven other years. 2026 remains 64.37% accuracy, Brier 0.2284, log loss 0.6486. No evidence of increased winner accuracy or prospective betting edge; these years were previously inspected. Keep guarded method experimental, no production switch. No manual dispatch, archive changes or paid action.
 
 Next: freeze the experimental rule for prospective comparison; prioritize historical duplicate audit through the existing evaluation data-loading route, without deleting rows or changing production predictions. Do not rerun this calibration comparison unchanged.
+
+
+## 2026-12-18 — raw duplicate audit integration
+
+Committed c2f6e5c2ed67bc7d6b1205ea69851e2408e00f51: walk_forward.py reports raw_duplicate_audit before feature preparation, using the existing read-only audit and existing historical data-loading route. Missing required date/name columns are explicitly reported rather than silently interpreted as zero duplicates. No rows removed, model rules or archives changed. Integration execution and actual duplicate counts not yet verified; no manual workflow dispatch or paid action.
+
+Next: inspect the existing push evaluation for raw_duplicate_audit; if duplicates are present, distinguish conflicting identities before any preprocessing changes. Keep guarded calibration frozen for prospective comparison.
