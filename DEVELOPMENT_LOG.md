@@ -102,3 +102,9 @@ Next: inspect the existing push evaluation for raw_validity_audit; distinguish l
 Existing push evaluation https://github.com/phuhtamaki-maker/UFC-Prediction-Engine/actions/runs/50321006803 (job 155223577874) succeeded. All 6,743 raw rows have parseable dates. Outcome pairs: W/L 3,816; L/W 2,802; NC/NC 75; D/D 50. All 125 non-decisive rows are recognized no-contest or draw labels; no unrecognized pairs. The remaining 6,618 decisive rows reconcile exactly with the previously reported chronological split (5,157 + 513 + 948), although matching counts alone do not prove row-level identity. No evidence here warrants changing outcome filtering. Parseability and label consistency do not establish historical truth or pre-fight availability. No new workflow dispatch, model or archive changes, or paid action.
 
 Next: inspect pre-fight feature availability and identify a targeted leakage regression for a genuinely uncovered gap; keep guarded calibration frozen for prospective comparison. Do not repeat the completed raw validity audit unchanged.
+
+## 2026-12-18 — target-bout leakage regression
+
+Inspected engine.py, skill_features.py and data_quality.py. Added focused unittest in tests/test_target_bout_leakage.py, commit 242941f306015cc00bb3542b9821fc9dfe0f862e. Changes synthetic target-bout outcome, finish and statistics while asserting all baseline and experimental feature snapshots through the target remain identical; checks that later Elo and striking features do respond. Commit verified, test execution pending. This tests outcome/statistics isolation, not historical availability of physical measurements or opening odds. No production model or archive changes, no manual workflow dispatch or paid action.
+
+Next: verify this named regression in existing CI, then inspect source provenance of age, reach and height before claiming point-in-time availability. Keep guarded calibration frozen.
