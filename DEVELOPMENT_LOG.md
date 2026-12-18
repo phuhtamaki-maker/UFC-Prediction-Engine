@@ -96,3 +96,9 @@ Next: inspect outcome-label and date validity checks in existing preprocessing; 
 Committed 1bbfaef2002571de7639df3a7d182e20c92db2c0: walk_forward.py now reports invalid or missing parsed dates, non-decisive or unrecognized outcome pairs, their overlap, and counts by normalized outcome pair. Mirrors existing preprocessing date parsing and W/L normalization; read-only diagnostic, not independent verification of historical truth. No production model or archive changes. Execution and counts not yet verified; no manual workflow dispatch or paid action.
 
 Next: inspect the existing push evaluation for raw_validity_audit; distinguish legitimate draws/no contests from malformed labels and reconcile exclusions before proposing preprocessing changes. Keep guarded calibration frozen.
+
+## 2026-12-18 — historical date and outcome audit verified
+
+Existing push evaluation https://github.com/phuhtamaki-maker/UFC-Prediction-Engine/actions/runs/50321006803 (job 155223577874) succeeded. All 6,743 raw rows have parseable dates. Outcome pairs: W/L 3,816; L/W 2,802; NC/NC 75; D/D 50. All 125 non-decisive rows are recognized no-contest or draw labels; no unrecognized pairs. The remaining 6,618 decisive rows reconcile exactly with the previously reported chronological split (5,157 + 513 + 948), although matching counts alone do not prove row-level identity. No evidence here warrants changing outcome filtering. Parseability and label consistency do not establish historical truth or pre-fight availability. No new workflow dispatch, model or archive changes, or paid action.
+
+Next: inspect pre-fight feature availability and identify a targeted leakage regression for a genuinely uncovered gap; keep guarded calibration frozen for prospective comparison. Do not repeat the completed raw validity audit unchanged.
