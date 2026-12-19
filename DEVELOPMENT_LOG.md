@@ -165,3 +165,10 @@ Next: verify the named regression in existing CI, then inspect separate pre-cuto
 Existing push CI https://github.com/phuhtamaki-maker/UFC-Prediction-Engine/actions/runs/50428629412 (job 155596298006) ran 125 tests with one error: the short-history subcase supplied only 11 bouts, below the existing 20-bout training minimum. Corrected the synthetic cutoff to 2022-12-01 (24 prior bouts, still uncalibrated) and explicitly asserted calibration status for both short and long histories in 9cf50d96afb41315afd22a974bacd33c8ec91587. Production minimum and model code unchanged; corrected execution pending. No archive changes, manual dispatch or paid action.
 
 Next: verify corrected named regression in existing CI before integrating separate pre-cutoff candidate snapshots.
+
+
+## 2026-12-19 — chronological calibration fixture repair
+
+Inspected predict.py calibration gate (20 training, 30 validation bouts, two training classes). The previous 14-day fixture cannot supply 30 bouts in a 365-day window. Changed spacing to 10 days and card dates to 2022-09-01 and 2024-01-01 in 18ed11a6cacb3be232e4ec29a20cba4acf268381; corrected count comment in c9817cb7aad6cc9e40e6d8f6e837415e3d0caa86. Expected raw fixture counts: 25 short-history bouts, 37 training and 36 validation bouts for long case. Existing calibration assertions retained. Production code and archives unchanged. Execution pending; no manual dispatch or paid action.
+
+Next: verify named regression in existing CI before integrating separate pre-cutoff candidate snapshots.
