@@ -179,3 +179,10 @@ Next: verify named regression in existing CI before integrating separate pre-cut
 Existing push CI for 18ed11a6cacb3be232e4ec29a20cba4acf268381 succeeded: https://github.com/phuhtamaki-maker/UFC-Prediction-Engine/actions/runs/50457043830 (job 155687852592). Named test_candidate_is_opt_in_and_preserves_baseline passed; 125 tests passed total. Synthetic regression confirms intended opt-in behavior, not prospective accuracy. No production or archive changes, manual dispatch or paid action.
 
 Next: implement a separate pre-cutoff candidate snapshot with immutable creation, input/model provenance and matched scoring; preserve existing production archive schema and defaults.
+
+
+## 2026-12-19 — separate prospective snapshot
+
+Committed 30c238eb0173f2561617403ff62702e65a2eca8e: freeze_candidate.py adds an opt-in single-card paired baseline/candidate snapshot with exclusive directory and file creation, cutoff checks before and after prediction, hashes of exact input bytes and output, and GitHub run/commit metadata. No production archive path or default changed. Local timestamps are not independent proof; partial directories must not be reused. No snapshot generated or tests executed yet; no manual dispatch or paid action.
+
+Next: focused regression for cutoff rejection, duplicate rejection, hash verification and refusal to overwrite; then matched scoring and server-timestamped workflow integration. Do not treat this implementation as prospective evidence yet.
