@@ -15,7 +15,7 @@ class ProspectiveCandidateTest(unittest.TestCase):
                              result_f2="L" if i % 2 else "W",
                              finish_type="decision", fight_duration_sec=900))
         # Ten-day spacing supplies 25 short-history bouts and, for the
-        # long case, 37 training and 37 validation bouts before the card.
+        # long case, 37 training and 36 validation bouts before the card.
         history = pd.DataFrame(rows)
         for day in ("2022-09-01", "2024-01-01"):
             with self.subTest(day=day):
