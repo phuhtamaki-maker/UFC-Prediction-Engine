@@ -151,3 +151,10 @@ Next: inspect existing prospective prediction and scoring paths for a safe way t
 Committed 7e55819505f44f5edec983199074eeff5cd3c775: predict.run_predictions accepts keyword-only experimental=False; opt-in adds separately labeled age-retained probabilities and temperature using the same training/validation split and excluding height/reach. Default output and existing freeze/scoring paths unchanged. No prospective archive created yet; execution unverified. No manual dispatch or paid action.
 
 Next: add focused regression for default output invariance and candidate probability validity, then integrate opt-in into a separate pre-cutoff snapshot with hash provenance and matched scoring. Do not overwrite existing archives.
+
+
+## 2026-12-19 — prospective candidate regression
+
+Committed 22083b3193903bed0be0dd3e31a9bb6f209e7375: tests/test_prospective_candidate.py checks opt-in baseline invariance, candidate schema, finite complementary probabilities, positive temperature and invariance to upcoming height/reach changes on synthetic short and longer histories. Execution not yet verified. No production or archive changes, no manual dispatch or paid action.
+
+Next: verify the named regression in existing CI, then inspect separate pre-cutoff snapshot integration and hash provenance without overwriting existing archives.
