@@ -172,3 +172,10 @@ Next: verify corrected named regression in existing CI before integrating separa
 Inspected predict.py calibration gate (20 training, 30 validation bouts, two training classes). The previous 14-day fixture cannot supply 30 bouts in a 365-day window. Changed spacing to 10 days and card dates to 2022-09-01 and 2024-01-01 in 18ed11a6cacb3be232e4ec29a20cba4acf268381; corrected count comment in c9817cb7aad6cc9e40e6d8f6e837415e3d0caa86. Expected raw fixture counts: 25 short-history bouts, 37 training and 36 validation bouts for long case. Existing calibration assertions retained. Production code and archives unchanged. Execution pending; no manual dispatch or paid action.
 
 Next: verify named regression in existing CI before integrating separate pre-cutoff candidate snapshots.
+
+
+## 2026-12-19 — prospective candidate regression verified
+
+Existing push CI for 18ed11a6cacb3be232e4ec29a20cba4acf268381 succeeded: https://github.com/phuhtamaki-maker/UFC-Prediction-Engine/actions/runs/50457043830 (job 155687852592). Named test_candidate_is_opt_in_and_preserves_baseline passed; 125 tests passed total. Synthetic regression confirms intended opt-in behavior, not prospective accuracy. No production or archive changes, manual dispatch or paid action.
+
+Next: implement a separate pre-cutoff candidate snapshot with immutable creation, input/model provenance and matched scoring; preserve existing production archive schema and defaults.
