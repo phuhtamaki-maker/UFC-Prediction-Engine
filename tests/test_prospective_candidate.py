@@ -8,14 +8,16 @@ from predict import run_predictions
 class ProspectiveCandidateTest(unittest.TestCase):
     def test_candidate_is_opt_in_and_preserves_baseline(self):
         rows = []
-        for i, day in enumerate(pd.date_range("2022-01-01", periods=80, freq="14D")):
+        for i, day in enumerate(pd.date_range("2022-01-01", periods=80, freq="10D")):
             rows.append(dict(event_date=day, fight_id=str(i),
                              f1_name="Alpha", f2_name="Beta",
                              result_f1="W" if i % 2 else "L",
                              result_f2="L" if i % 2 else "W",
                              finish_type="decision", fight_duration_sec=900))
+        # Ten-day spacing supplies 25 short-history bouts and, for the
+        # long case, 37 training and 37 validation bouts before the card.
         history = pd.DataFrame(rows)
-        for day in ("2022-12-01", "2025-01-01"):
+        for day in ("2022-09-01", "2024-01-01"):
             with self.subTest(day=day):
                 card = pd.DataFrame([dict(event_date=day, f1_name="Alpha",
                                           f2_name="Beta", f1_age=30, f2_age=33,
@@ -23,7 +25,7 @@ class ProspectiveCandidateTest(unittest.TestCase):
                                           f1_reach_cm=185, f2_reach_cm=178)])
                 baseline = run_predictions(history, card)
                 self.assertEqual(baseline.calibration_status.iloc[0],
-                                 "NOT calibrated (insufficient history)" if day == "2022-12-01"
+                                 "NOT calibrated (insufficient history)" if day == "2022-09-01"
                                  else "validation-year calibrated")
                 candidate = run_predictions(history, card, experimental=True)
                 pd.testing.assert_frame_equal(baseline, candidate[baseline.columns])
