@@ -144,3 +144,10 @@ Next: inspect existing push evaluation for matched counts and metrics across all
 Existing push evaluation https://github.com/phuhtamaki-maker/UFC-Prediction-Engine/actions/runs/50397798214 (job 155492164038) succeeded. All nine annual full-test counts match across the three variants (4,387 bouts). Age-retained calibrated accuracy exceeded baseline in four years and was lower in five; Brier improved in five, tied in one (reported precision), worsened in three; log loss improved in five and worsened in four. Age-retained outperformed measurement-free on all three metrics in every year. In 2026 (435 bouts), baseline / age-retained / measurement-free accuracy: 64.37% / 63.68% / 60.46%; Brier 0.2284 / 0.2282 / 0.2365; log loss 0.6486 / 0.6482 / 0.6657. These are exploratory historical results, not prospective evidence. Keep production unchanged and freeze age-retained variant as a candidate for future unseen evaluation. Historical measurement timestamps remain unverified. No manual dispatch, archive changes or paid action.
 
 Next: inspect existing prospective prediction and scoring paths for a safe way to record candidate probabilities before outcomes, without altering production selections or existing archives; avoid repeating completed historical comparisons.
+
+
+## 2026-12-19 — opt-in prospective candidate
+
+Committed 7e55819505f44f5edec983199074eeff5cd3c775: predict.run_predictions accepts keyword-only experimental=False; opt-in adds separately labeled age-retained probabilities and temperature using the same training/validation split and excluding height/reach. Default output and existing freeze/scoring paths unchanged. No prospective archive created yet; execution unverified. No manual dispatch or paid action.
+
+Next: add focused regression for default output invariance and candidate probability validity, then integrate opt-in into a separate pre-cutoff snapshot with hash provenance and matched scoring. Do not overwrite existing archives.
