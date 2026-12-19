@@ -15,13 +15,16 @@ class ProspectiveCandidateTest(unittest.TestCase):
                              result_f2="L" if i % 2 else "W",
                              finish_type="decision", fight_duration_sec=900))
         history = pd.DataFrame(rows)
-        for day in ("2022-06-01", "2025-01-01"):
+        for day in ("2022-12-01", "2025-01-01"):
             with self.subTest(day=day):
                 card = pd.DataFrame([dict(event_date=day, f1_name="Alpha",
                                           f2_name="Beta", f1_age=30, f2_age=33,
                                           f1_height_cm=180, f2_height_cm=175,
                                           f1_reach_cm=185, f2_reach_cm=178)])
                 baseline = run_predictions(history, card)
+                self.assertEqual(baseline.calibration_status.iloc[0],
+                                 "NOT calibrated (insufficient history)" if day == "2022-12-01"
+                                 else "validation-year calibrated")
                 candidate = run_predictions(history, card, experimental=True)
                 pd.testing.assert_frame_equal(baseline, candidate[baseline.columns])
                 prefix = "experimental_age_retained_"
