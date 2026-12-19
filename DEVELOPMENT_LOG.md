@@ -186,3 +186,10 @@ Next: implement a separate pre-cutoff candidate snapshot with immutable creation
 Committed 30c238eb0173f2561617403ff62702e65a2eca8e: freeze_candidate.py adds an opt-in single-card paired baseline/candidate snapshot with exclusive directory and file creation, cutoff checks before and after prediction, hashes of exact input bytes and output, and GitHub run/commit metadata. No production archive path or default changed. Local timestamps are not independent proof; partial directories must not be reused. No snapshot generated or tests executed yet; no manual dispatch or paid action.
 
 Next: focused regression for cutoff rejection, duplicate rejection, hash verification and refusal to overwrite; then matched scoring and server-timestamped workflow integration. Do not treat this implementation as prospective evidence yet.
+
+
+## 2026-12-19 — paired snapshot contract regression
+
+Committed 2a295512dc038a30456d9cb38f1bca7e3b071a11: tests/test_candidate_snapshot.py covers expired cutoff rejection before prediction, opt-in invocation, exact input/output hashes, manifest round-trip, exclusive creation and reversed normalized duplicate rejection. Uses mocked forecasts to isolate snapshot behavior; execution pending, not evidence of prospective accuracy or server timestamp validity. No production or archive changes, manual dispatch or paid action.
+
+Next: verify the named test in existing CI, then implement matched scoring with strict manifest/hash and outcome identity checks. Review missing/identical names and same-day history safeguards before enabling server-timestamped workflow.
