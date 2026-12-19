@@ -158,3 +158,10 @@ Next: add focused regression for default output invariance and candidate probabi
 Committed 22083b3193903bed0be0dd3e31a9bb6f209e7375: tests/test_prospective_candidate.py checks opt-in baseline invariance, candidate schema, finite complementary probabilities, positive temperature and invariance to upcoming height/reach changes on synthetic short and longer histories. Execution not yet verified. No production or archive changes, no manual dispatch or paid action.
 
 Next: verify the named regression in existing CI, then inspect separate pre-cutoff snapshot integration and hash provenance without overwriting existing archives.
+
+
+## 2026-12-19 — prospective regression fixture correction
+
+Existing push CI https://github.com/phuhtamaki-maker/UFC-Prediction-Engine/actions/runs/50428629412 (job 155596298006) ran 125 tests with one error: the short-history subcase supplied only 11 bouts, below the existing 20-bout training minimum. Corrected the synthetic cutoff to 2022-12-01 (24 prior bouts, still uncalibrated) and explicitly asserted calibration status for both short and long histories in 9cf50d96afb41315afd22a974bacd33c8ec91587. Production minimum and model code unchanged; corrected execution pending. No archive changes, manual dispatch or paid action.
+
+Next: verify corrected named regression in existing CI before integrating separate pre-cutoff candidate snapshots.
