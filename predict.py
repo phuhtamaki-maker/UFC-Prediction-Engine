@@ -17,7 +17,8 @@ def normalize(name):
     return " ".join(str(name).strip().casefold().split())
 
 
-def run_predictions(history, upcoming):
+def run_predictions(history, upcoming, *, experimental=False):
+    candidate_features = [k for k in FEATURES if k not in ('height_diff', 'reach_diff')]
     required = {"event_date", "f1_name", "f2_name"}
     if not required <= set(upcoming.columns):
         raise ValueError("Upcoming card must contain event_date,f1_name,f2_name")
@@ -50,6 +51,12 @@ def run_predictions(history, upcoming):
     else:
         model = train_model(samples)
         temp = 1.0
+    if experimental:
+        candidate = train_model(training if calibrated else samples, candidate_features)
+        candidate_temp = 1.0
+        if calibrated:
+            candidate_val = candidate.predict_proba(validation[candidate_features].to_numpy(float))[:, 1]
+            candidate_temp = fit_temperature(candidate_val, validation.y.to_numpy(int))
     # Link schedule names to historical fighter IDs (which are not supplied on future cards).
     ids_by_name = {}
     for _, r in past.sort_values("event_date").iterrows():
@@ -99,6 +106,15 @@ def run_predictions(history, upcoming):
                         "calibration_status": "validation-year calibrated" if calibrated else "NOT calibrated (insufficient history)",
                         "warning": "Limited UFC history" if min(s1["bouts"], s2["bouts"]) < 3
                         else "Experimental probability; independent calibration pending"})
+        if experimental:
+            candidate_raw = float(candidate.predict_proba(
+                np.array([[diff[k] for k in candidate_features]]))[0, 1])
+            candidate_p = float(apply_temperature([candidate_raw], candidate_temp)[0])
+            results[-1].update({
+                "experimental_age_retained_p_fighter_1": round(candidate_p, 4),
+                "experimental_age_retained_p_fighter_2": round(1 - candidate_p, 4),
+                "experimental_age_retained_temperature": round(candidate_temp, 3),
+            })
     forecast = pd.DataFrame(results)
     validate_forecast_rows(forecast)
     return forecast
